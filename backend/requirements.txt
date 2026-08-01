@@ -1,0 +1,11 @@
+flask==3.0.0
+flask-cors==4.0.0
+numpy>=2.2.0
+pandas>=2.2.3
+scipy>=1.15.0
+statsmodels>=0.14.4
+pyarrow>=17.0.0
+charset-normalizer>=3.4.0
+python-magic>=0.4.27
+
+waitress>=3.0.0
