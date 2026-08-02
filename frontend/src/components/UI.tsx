@@ -160,38 +160,10 @@ export function FormulaBox({ title, formula, variables }: FormulaBoxProps) {
 const TEST_FORMULAS: Record<string, { formula: React.ReactNode; variables: { symbol: string; description: string }[] }> = {
   "Welch's T-Test": {
   formula: (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        fontSize: 24,
-        fontFamily: "JetBrains Mono"
-      }}
-    >
+    <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 20, fontFamily: 'JetBrains Mono', flexWrap: 'wrap', justifyContent: 'center' }}>
       <span>t = </span>
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          marginLeft: 10
-        }}
-      >
-        <span>(x̄_A − x̄_B)</span>
-
-        <div
-          style={{
-            width: "100%",
-            borderTop: "2px solid #a78bfa",
-            margin: "6px 0"
-          }}
-        />
-
-        <span>√(s_A²/n_A + s_B²/n_B)</span>
-      </div>
-    </div>
+      <Fraction numerator="(x̄_A − x̄_B)" denominator="√(s_A²/n_A + s_B²/n_B)" />
+    </span>
   ),
     variables: [
       { symbol: 'x̄_A, x̄_B', description: 'Sample means of Group A and Group B' },
@@ -201,38 +173,10 @@ const TEST_FORMULAS: Record<string, { formula: React.ReactNode; variables: { sym
   },
   "Student's T-Test": {
   formula: (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        fontSize: 24,
-        fontFamily: "JetBrains Mono"
-      }}
-    >
+    <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 20, fontFamily: 'JetBrains Mono', flexWrap: 'wrap', justifyContent: 'center' }}>
       <span>t = </span>
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          marginLeft: 10
-        }}
-      >
-        <span>(x̄_A − x̄_B)</span>
-
-        <div
-          style={{
-            width: "100%",
-            borderTop: "2px solid #a78bfa",
-            margin: "6px 0"
-          }}
-        />
-
-        <span>sₚ · √(1/n_A + 1/n_B)</span>
-      </div>
-    </div>
+      <Fraction numerator="(x̄_A − x̄_B)" denominator="sₚ · √(1/n_A + 1/n_B)" />
+    </span>
   ),
 
     variables: [
@@ -249,38 +193,10 @@ const TEST_FORMULAS: Record<string, { formula: React.ReactNode; variables: { sym
   },
   "Two-Proportion Z-Test": {
   formula: (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        fontSize: 24,
-        fontFamily: "JetBrains Mono"
-      }}
-    >
+    <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 20, fontFamily: 'JetBrains Mono', flexWrap: 'wrap', justifyContent: 'center' }}>
       <span>Z = </span>
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          marginLeft: 10
-        }}
-      >
-        <span>(p̂_A − p̂_B)</span>
-
-        <div
-          style={{
-            width: "100%",
-            borderTop: "2px solid #a78bfa",
-            margin: "6px 0"
-          }}
-        />
-
-        <span>SE</span>
-      </div>
-    </div>
+      <Fraction numerator="(p̂_A − p̂_B)" denominator="SE" />
+    </span>
   ),
     variables: [
       { symbol: 'p̂_A, p̂_B', description: 'Sample proportions of each group' },
@@ -315,8 +231,8 @@ export function DecisionBanner({ significant, pValue, decision, conclusion }: De
             <span className={`font-bold text-lg ${significant ? 'text-emerald-400' : 'text-amber-400'}`}>
               {decision}
             </span>
-            <span className="text-xs px-2 py-1 rounded font-mono"
-              style={{ background: 'var(--surface-sunken)', color: '#94a3b8', border: '1px solid rgba(99,132,255,0.15)' }}>
+            <span className="text-xs px-2 py-1 rounded"
+              style={{ background: 'var(--surface-sunken)', color: '#94a3b8', border: '1px solid rgba(99,132,255,0.15)',fontFamily: "'Times New Roman', Times, serif",}}>
               p = {pValue}
             </span>
             <span className={`text-xs px-2 py-1 rounded font-semibold
@@ -354,7 +270,9 @@ export function GroupCards({ groupA, groupB }: GroupCardsProps) {
           <p className="text-2xl font-bold text-slate-100 mb-1">{group.value.toFixed(4)}</p>
           <p className="text-xs text-slate-500">{group.valueLabel}</p>
           <div className="mt-3 pt-3 border-t" style={{ borderColor: `${color}20` }}>
-            <p className="text-xs text-slate-500">n = <span className="text-slate-300 font-mono">{group.count.toLocaleString()}</span></p>
+            <p className="text-xs text-slate-500">n = <span
+className="text-slate-300"
+style={{ fontFamily: "'Times New Roman', Times, serif" }}>{group.count?.toLocaleString?.() ?? group.count}</span></p>
           </div>
         </div>
       ))}
@@ -385,7 +303,9 @@ export function GroupFormationPanel({ groupA, groupB }: { groupA: GroupFormation
           </div>
           <p className="text-sm text-slate-200 font-semibold mb-1">{group.label}</p>
           {group.criterion && <p className="text-xs text-slate-500 mb-2">{group.criterion}</p>}
-          <p className="text-xs text-slate-500">n = <span className="text-slate-300 font-mono">{group.count?.toLocaleString?.() ?? group.count}</span></p>
+          <p className="text-xs text-slate-500">n = <span
+className="text-slate-300"
+style={{ fontFamily: "'Times New Roman', Times, serif" }}>{group.count?.toLocaleString?.() ?? group.count}</span></p>
         </div>
       ))}
     </div>
@@ -518,7 +438,7 @@ export function CleaningFunnel({ rowsBefore, duplicatesRemoved, fullyNullColumns
         <div key={i} className="flex items-center justify-between p-3 rounded-lg"
           style={{ background: 'var(--surface-sunken)', border: '1px solid rgba(99,132,255,0.1)' }}>
           <span className="text-sm text-slate-400">{s.label}</span>
-          <span className="font-mono font-semibold" style={{ color: s.color }}>{s.value?.toLocaleString?.() ?? s.value}</span>
+          <span className="font-mono font-semibold" style={{ color: s.color, fontFamily: "'Times New Roman', Times, serif" }}>{s.value?.toLocaleString?.() ?? s.value}</span>
         </div>
       ))}
     </div>
@@ -678,19 +598,24 @@ export function SignificanceChart({
     <div>
       {/* Top Badges */}
       <div className="flex flex-wrap gap-3 mb-4 text-xs">
-        <span className="px-2 py-1 rounded font-mono" style={{ background: `${colorA}18`, color: colorA, border: `1px solid ${colorA}40` }}>
+        <span className="px-2 py-1 rounded" style={{ background: `${colorA}18`, color: colorA, border: `1px solid ${colorA}40` }}>
           {labelA}: mean = {meanA.toFixed(4)}
         </span>
-        <span className="px-2 py-1 rounded font-mono" style={{ background: `${colorB}18`, color: colorB, border: `1px solid ${colorB}40` }}>
+        <span className="px-2 py-1 rounded" style={{ background: `${colorB}18`, color: colorB, border: `1px solid ${colorB}40` }}>
           {labelB}: mean = {meanB.toFixed(4)}
         </span>
-        <span className="px-2 py-1 rounded font-mono" style={{ background: significant ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)', color: significant ? '#34d399' : '#fbbf24', border: `1px solid ${significant ? 'rgba(16,185,129,0.3)' : 'rgba(245,158,11,0.3)'}` }}>
+        <span className="px-2 py-1 rounded" style={{ background: significant ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)', color: significant ? '#34d399' : '#fbbf24', border: `1px solid ${significant ? 'rgba(16,185,129,0.3)' : 'rgba(245,158,11,0.3)'}` }}>
           p = {displayPValue} · statistic = {statistic.toFixed(2)}
         </span>
       </div>
 
       {/* Alpha Key Row — replaces on-chart floating labels to avoid overlap */}
-      <div className="flex flex-wrap items-center gap-4 mb-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
+      <div
+className="flex flex-wrap items-center gap-4 mb-3 text-xs"
+style={{
+    color: 'var(--text-secondary)',
+    fontFamily: "'Times New Roman', Times, serif"
+}}>
         {ALPHA_LEVELS.map((a) => (
           <div key={a.alpha} className="flex items-center gap-1.5">
             <div style={{ width: 14, height: 0, borderTop: `2px dashed ${a.color}` }} />
@@ -710,9 +635,27 @@ export function SignificanceChart({
       {/* Chart */}
       <ResponsiveContainer width="100%" height={280}>
         <AreaChart data={data} margin={{ top: 20, right: 20, left: -10, bottom: 10 }}>
-          <XAxis dataKey="x" tick={{ fill: 'var(--text-muted)', fontSize: 11 }} type="number" domain={[-4, 4]} tickCount={9} />
+          <XAxis
+    dataKey="x"
+    tick={{
+        fill: 'var(--text-muted)',
+        fontSize: 12,
+        fontFamily: "'Times New Roman', Times, serif"
+    }}
+    type="number"
+    domain={[-4, 4]}
+    tickCount={9}
+/>
           <YAxis hide />
-          <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-primary)', fontSize: '12px' }} formatter={(v: any) => [Number(v).toFixed(4), 'density']} labelFormatter={(l) => `z = ${l}`} />
+          <Tooltip
+contentStyle={{
+    background: 'var(--bg-card)',
+    border: '1px solid var(--border-color)',
+    borderRadius: '8px',
+    color: 'var(--text-primary)',
+    fontSize: '12px',
+    fontFamily: "'Times New Roman', Times, serif"
+}} formatter={(v: any) => [Number(v).toFixed(4), 'density']} labelFormatter={(l) => `z = ${l}`} />
           <Area type="monotone" dataKey="density" stroke="#6384ff" fill="url(#nullDist)" strokeWidth={2} />
           <defs>
             <linearGradient id="nullDist" x1="0" y1="0" x2="0" y2="1">
@@ -740,7 +683,14 @@ export function SignificanceChart({
 
 
       {/* Conclusion Text */}
-      <p className="text-sm mt-4 pt-4 border-t" style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
+      <p
+className="text-sm mt-4 pt-4 border-t"
+style={{
+    borderColor: 'var(--border-color)',
+    color: 'var(--text-primary)',
+    fontFamily: "'Times New Roman', Times, serif",
+    lineHeight: 1.6
+}}>
         {significant
           ? `→ ${labelB} differs significantly from ${labelA} (p = ${displayPValue}). The observed statistic (z = ${statistic.toFixed(2)}) is far beyond the critical value, indicating that the difference between the two groups is unlikely to have occurred by chance.`
           : `→ No statistically significant difference was detected between ${labelA} and ${labelB} (p = ${displayPValue}). The observed statistic (z = ${statistic.toFixed(2)}) remains within the expected range, indicating that any observed difference could be due to normal random variation.`}
@@ -931,5 +881,21 @@ export function LicenseBanner({ text }: { text: string }) {
       <span className="mt-0.5">ⓘ</span>
       <span className="leading-relaxed">{text}</span>
     </div>
+  );
+}
+
+export function Fraction({ numerator, denominator }: { numerator: string; denominator: string }) {
+  return (
+    <span style={{
+      display: 'inline-flex',
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      verticalAlign: 'middle',
+      margin: '0 10px',
+    }}>
+      <span style={{ whiteSpace: 'nowrap', textAlign: 'center' }}>{numerator}</span>
+      <span style={{ borderTop: '2px solid #a78bfa', margin: '4px 0', display: 'block' }} />
+      <span style={{ whiteSpace: 'nowrap', textAlign: 'center' }}>{denominator}</span>
+    </span>
   );
 }

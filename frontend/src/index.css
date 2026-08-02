@@ -188,3 +188,24 @@ html[data-theme='light'] [style*="rgb(52, 211, 153)"]  { color: var(--accent-eme
 .grid > .glass {
   height: fit-content;
 }
+
+/* Global Typography for Recharts (IEEE Style)*/
+
+.recharts-wrapper,
+.recharts-wrapper text,
+.recharts-text,
+.recharts-label,
+.recharts-label-list text,
+.recharts-cartesian-axis text,
+.recharts-cartesian-axis-tick text,
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text,
+.recharts-tooltip-wrapper,
+.recharts-default-tooltip,
+.recharts-reference-line text,
+.recharts-reference-area text,
+.recharts-pie-label-text,
+.recharts-polar-angle-axis text,
+.recharts-polar-radius-axis text {
+    font-family: "Times New Roman", Times, serif !important;
+}

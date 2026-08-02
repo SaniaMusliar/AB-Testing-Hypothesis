@@ -8,7 +8,7 @@ import {
 import {KpiCard, SectionHeader, Card, HypothesisBox,
   FormulaBox, DecisionBanner, GroupCards, ResultsGrid,
   LoadingSpinner, ColumnTable, VivaNotes, SignificanceChart,
-  DataAttribution, LicenseBanner
+  DataAttribution, LicenseBanner, Fraction
 } from '../components/UI';
 
 const COLS = [
@@ -184,14 +184,19 @@ export default function AmazonPage() {
               </ul>
             </div>
             <FormulaBox
-              title="Welch T-Test Formula"
-              formula={"t = (x\u0305_A \u2212 x\u0305_B)\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    \u221a(s_A\u00b2/n_A + s_B\u00b2/n_B)"}
-              variables={[
-                { symbol: 'x̄_A, x̄_B', description: 'Sample means of Group A and Group B' },
-                { symbol: 's_A², s_B²', description: 'Sample variances of each group' },
-                { symbol: 'n_A, n_B', description: 'Sample sizes of each group' },
-              ]}
-            />
+  title="Welch T-Test Formula"
+  formula={
+    <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 20, fontFamily: 'JetBrains Mono', flexWrap: 'wrap', justifyContent: 'center' }}>
+      <span>t = </span>
+      <Fraction numerator="(x̄_A − x̄_B)" denominator="√(s_A²/n_A + s_B²/n_B)" />
+    </span>
+  }
+  variables={[
+    { symbol: 'x̄_A, x̄_B', description: 'Sample means of Group A and Group B' },
+    { symbol: 's_A², s_B²', description: 'Sample variances of each group' },
+    { symbol: 'n_A, n_B', description: 'Sample sizes of each group' },
+  ]}
+/>
           </div>
         </Card>
 
